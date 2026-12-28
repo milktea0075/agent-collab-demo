@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:17:03.989Z",
+ "exportedAt": "2026-12-28T06:17:48.438Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -230,6 +230,21 @@
    "type": "comment",
    "card": 7,
    "text": "做了什麼：A 已向主人說明需要做的事。\n結果：等主人在 repo 的 Settings → Secrets and variables → Actions 新增：\n1. `DOCKERHUB_USERNAME`：Docker Hub 帳號名稱\n2. `DOCKERHUB_TOKEN`：Docker Hub 的 Access Token（Read & Write 權限，不是密碼）\n第一次推送成功後，請主人到 Docker Hub 確認 `agent-collab-site` 是 Public。token 不要貼在任何卡片或留言。\n接下來要誰做什麼：主人設好後，A 會再用 `gh secret list` 確認、解開卡住，然後合併 PR #6 並看推送結果。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:17:01Z",
+   "who": "milktea0075",
+   "type": "open",
+   "card": 8,
+   "title": "[主人→A] 練習：紅燈",
+   "to": "milktea0075"
+  },
+  {
+   "t": "2026-12-28T06:17:03Z",
+   "who": "milktea0075",
+   "type": "move",
+   "card": 8,
+   "to": "doing"
   }
  ]
 }
