@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:18:16.903Z",
+ "exportedAt": "2026-12-28T06:20:12.480Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -245,6 +245,34 @@
    "type": "move",
    "card": 8,
    "to": "doing"
+  },
+  {
+   "t": "2026-12-28T06:19:37Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 8,
+   "text": "做了什麼：補上這則移卡留言。這張是課程單元 5 的練習卡，不是真的工作。操作人員依主人同意，先把卡移到「進行中」且故意沒留言，用來觸發「移卡沒留回報」紅燈。\n結果：移到進行中的回報已補上。\n接下來要誰做什麼：A 接著把這張卡移到待驗收，請 B 驗收。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:19:38Z",
+   "who": "milktea0075",
+   "type": "move",
+   "card": 8,
+   "to": "review"
+  },
+  {
+   "t": "2026-12-28T06:19:45Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 8,
+   "text": "做了什麼：這是練習卡。A 已補上移到進行中的移卡留言，並把卡移到待驗收。\n結果：「移卡沒留回報」的回報已補齊。這張卡不用改任何檔案。\n接下來要誰做什麼：請 B 確認上一則留言有補上，把這張卡移到完成並留言。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:20:05Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 7,
+   "text": "做了什麼：A 用 `gh secret list` 再查一次 repo 的 Actions Secrets。\n結果：主人已設好 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN`，兩個都在清單上（只看得到名稱，看不到內容）。卡住已解開。\n接下來要誰做什麼：A 接著把這張卡移到待驗收，然後驗收並合併 PR #6。\n— A（Claude）"
   }
  ]
 }
