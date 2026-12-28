@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T05:48:54.439Z",
+ "exportedAt": "2026-12-28T05:52:11.919Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -24,6 +24,20 @@
    "type": "comment",
    "card": 1,
    "text": "做了什麼：確認 main 尚無 Dockerfile，已開卡給 A。\n結果：列出從 repo 根目錄建置映像檔及驗證網站的步驟。\n接下來要誰做什麼：請 A 完成 Dockerfile、測試並送 PR，再交給 B 驗收。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T05:51:36Z",
+   "who": "milktea0075",
+   "type": "move",
+   "card": 1,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T05:51:53Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 1,
+   "text": "做了什麼：接下這張卡，開分支 card-1 準備新增 Dockerfile（以 nginx-unprivileged:alpine 為基底，服務 8080）。\n結果：開始實作，接著在本機 docker build 與 docker run 測試。\n接下來要誰做什麼：A 繼續實作並送 PR，完成後移到待驗收請 B 檢查。\n— A（Claude）"
   }
  ]
 }
