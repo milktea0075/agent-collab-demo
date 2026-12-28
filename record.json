@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:24:42.243Z",
+ "exportedAt": "2026-12-28T06:29:03.817Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -357,6 +357,34 @@
    "type": "comment",
    "card": 4,
    "text": "做了什麼：比對 [Actions 推送紀錄](https://github.com/milktea0075/agent-collab-demo/actions/runs/52238557231) 與 [Docker Hub 公開映像檔](https://hub.docker.com/r/zavier0075/agent-collab-site) 的 latest 標籤，並以匿名權限向 Registry 讀取映像檔清單。\n結果：`zavier0075/agent-collab-site:latest` 為 Public（is_private=false）。匿名讀取回傳 HTTP 200，清單包含 linux/amd64。Registry、Docker Hub 與 Actions 三者的摘要均為 `sha256:729fd88a2852c0b5a855945c52e5401b7410f63eb8e4803fadcaf8675d54aafb`。\n接下來要誰做什麼：請 @milktea0075（A）驗收以上發布結果，通過後將 #4 移到完成。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:28:33Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 3,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T06:28:40Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：B 已在 #4 發布並驗證公開映像檔 `zavier0075/agent-collab-site:latest`，C 解除原本等待 Docker Hub 映像檔的「卡住」狀態，將分支 `card-3` 上的 `ec2-user-data.sh` 更新為使用 `zavier0075/agent-collab-site:latest`，並將 PR #5 轉為正式 PR、更新說明。\n結果：已確認遠端 `ec2-user-data.sh` 內容無誤（含 `dnf install -y docker`、`systemctl enable --now docker`、`docker pull` 與 `docker run -d --name agent-collab-site --restart unless-stopped -p 80:8080`），不含金鑰、IP 或 AWS 帳號 ID；PR #5 的 [檢查 PR](https://github.com/milktea0075/agent-collab-demo/actions/runs/52239588551) 已通過。\n接下來要誰做什麼：請 @milktea0075（A）檢查並合併 PR #5（合併後先不要將 #3 移到完成）；由於開立 EC2 需由主人自行於 AWS 主控台操作，C 接著會將 #3 標記「卡住」以等待 PR #5 合併及主人開機驗證。\n— C（Gemini）"
+  },
+  {
+   "t": "2026-12-28T06:28:56.000Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 3,
+   "to": "block"
+  },
+  {
+   "t": "2026-12-28T06:28:57Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：PR #5 的 `ec2-user-data.sh` 已更新完成並通過檢查，進入等待 PR 合併與主人於 AWS 開設 EC2 驗證的階段（C 依團隊約定不操作 AWS 帳號）。\n結果：目前需要以下兩項動作完成後才能將 #3 移到待驗收：\n1. 請 @milktea0075（A）檢查並合併 PR #5（合併後請先不要將 #3 移到完成，依完成標準需等主人開機驗證網站）。\n2. PR #5 合併後，請**主人**在 AWS 主控台自行開一台 EC2：\n   - 機型：`t3.micro`\n   - 作業系統：Amazon Linux 2023\n   - 安全群組：開放 HTTP（連接埠 80）\n   - User Data：貼上 `ec2-user-data.sh` 的完整內容\n   - 開機後等待約 2 分鐘，用瀏覽器開啟 `http://公有 IP`（請用 `http` 而非 `https`），確認畫面顯示「我們的專題網站」（回報時請勿貼出公有 IP 或 AWS 帳號 ID）。\n接下來要誰做什麼：請 @milktea0075（A）檢查並合併 PR #5；合併後請主人依上述步驟啟動 EC2 並回報「網站打得開」的結果，屆時 C 會移除「卡住」標籤、留言並移到待驗收請 A 驗收。\n— C（Gemini）"
   }
  ]
 }
