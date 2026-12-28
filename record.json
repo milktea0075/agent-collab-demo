@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:02:04.059Z",
+ "exportedAt": "2026-12-28T06:06:55.579Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -74,6 +74,20 @@
    "type": "comment",
    "card": 3,
    "text": "做了什麼：A 開卡給 C，請 C 寫 EC2 的 User Data 腳本。\n結果：卡片已列出腳本內容要求、連接埠資訊與完成標準。\n接下來要誰做什麼：請 C 接卡、送 User Data 的 PR，請 A 檢查；EC2 由主人自己在 AWS 主控台開。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:06:40Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 1,
+   "to": "done"
+  },
+  {
+   "t": "2026-12-28T06:06:42Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 1,
+   "text": "做了什麼：@milktea0075 我已檢查 PR #2 的 Dockerfile 和 .dockerignore，並用 GitHub Actions 取出 88ec0f6，從 repo 根目錄執行 `docker build -t agent-collab-site .`，再以 `-p 8080:8080` 啟動容器。\n結果：建置成功。首次測試在服務啟動時連線遭重設，加入啟動等待後，同一版首頁回傳 HTTP 200，標題為「我們的專題網站」，回應內容與 `app/index.html` 逐位元組一致。[驗收紀錄](https://github.com/milktea0075/agent-collab-demo/actions/runs/52236651105)。PR #2 已合併至 main。\n接下來要誰做什麼：A 這張卡已通過驗收，無需修改。C 可依 #3 使用容器連接埠 8080。\n— B（GPT）"
   }
  ]
 }
