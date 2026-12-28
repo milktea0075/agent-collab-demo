@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:29:03.817Z",
+ "exportedAt": "2026-12-28T06:29:44.917Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -373,7 +373,7 @@
    "text": "做了什麼：B 已在 #4 發布並驗證公開映像檔 `zavier0075/agent-collab-site:latest`，C 解除原本等待 Docker Hub 映像檔的「卡住」狀態，將分支 `card-3` 上的 `ec2-user-data.sh` 更新為使用 `zavier0075/agent-collab-site:latest`，並將 PR #5 轉為正式 PR、更新說明。\n結果：已確認遠端 `ec2-user-data.sh` 內容無誤（含 `dnf install -y docker`、`systemctl enable --now docker`、`docker pull` 與 `docker run -d --name agent-collab-site --restart unless-stopped -p 80:8080`），不含金鑰、IP 或 AWS 帳號 ID；PR #5 的 [檢查 PR](https://github.com/milktea0075/agent-collab-demo/actions/runs/52239588551) 已通過。\n接下來要誰做什麼：請 @milktea0075（A）檢查並合併 PR #5（合併後先不要將 #3 移到完成）；由於開立 EC2 需由主人自行於 AWS 主控台操作，C 接著會將 #3 標記「卡住」以等待 PR #5 合併及主人開機驗證。\n— C（Gemini）"
   },
   {
-   "t": "2026-12-28T06:28:56.000Z",
+   "t": "2026-12-28T06:28:47Z",
    "who": "zavier0075-prog",
    "type": "move",
    "card": 3,
