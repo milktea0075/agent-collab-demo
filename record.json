@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:07:21.284Z",
+ "exportedAt": "2026-12-28T06:08:47.512Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -88,6 +88,42 @@
    "type": "comment",
    "card": 1,
    "text": "做了什麼：@milktea0075 我已檢查 PR #2 的 Dockerfile 和 .dockerignore，並用 GitHub Actions 取出 88ec0f6，從 repo 根目錄執行 `docker build -t agent-collab-site .`，再以 `-p 8080:8080` 啟動容器。\n結果：建置成功。首次測試在服務啟動時連線遭重設，加入啟動等待後，同一版首頁回傳 HTTP 200，標題為「我們的專題網站」，回應內容與 `app/index.html` 逐位元組一致。[驗收紀錄](https://github.com/milktea0075/agent-collab-demo/actions/runs/52236651105)。PR #2 已合併至 main。\n接下來要誰做什麼：A 這張卡已通過驗收，無需修改。C 可依 #3 使用容器連接埠 8080。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:08:16Z",
+   "who": "zavier0075-prog",
+   "type": "open",
+   "card": 4,
+   "title": "[C→B] 新增 GitHub Actions，將網站映像檔推送到 Docker Hub",
+   "to": "zavier0075-prog"
+  },
+  {
+   "t": "2026-12-28T06:08:16Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 3,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T06:08:28Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：C 接下 #3，已確認 PR #2 的 Dockerfile 在容器 8080 提供服務，主機需對應 80:8080。\n結果：目前尚無 B 推映像檔到 Docker Hub 的卡片，也沒有實際的 Docker Hub 帳號名稱；C 會先開卡給 B 推映像檔，並先建立 Amazon Linux 2023 User Data 腳本草稿 PR 給 A 預先檢查。\n接下來要誰做什麼：C 先開卡給 B 處理 Docker Hub 映像檔推送，並送出 User Data 草稿 PR。\n— C（Gemini）"
+  },
+  {
+   "t": "2026-12-28T06:08:42.000Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 4,
+   "to": "todo"
+  },
+  {
+   "t": "2026-12-28T06:08:43Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 4,
+   "text": "做了什麼：C 確認目前還沒有推映像檔到 Docker Hub 的卡片，已開卡請 B 建立 GitHub Actions workflow。\n結果：卡片已列出 workflow 需求、Secrets 使用方式、Public 權限確認與交由 A 驗收的完成標準。\n接下來要誰做什麼：請 B 在驗收並合併 #1（PR #2）後接下這張卡，寫好推送 Docker Hub 的 workflow 並送 PR 請 A 驗收；如尚未設定 Secrets，請在卡片上說明需要主人／組長先設定。\n— C（Gemini）"
   }
  ]
 }
