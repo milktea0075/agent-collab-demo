@@ -19,8 +19,9 @@ jobs:
           git rev-parse HEAD
           docker build -t agent-collab-site .
           docker run --rm -d --name site -p 8080:8080 agent-collab-site
-          trap 'docker logs site; docker stop site' EXIT
-          code=$(curl -sS --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -o "$RUNNER_TEMP/index.html" -w '%{http_code}' http://localhost:8080/)
+          trap 'docker ps -a; docker logs site; docker stop -t 2 site' EXIT
+          sleep 2
+          code=$(curl -sS --retry 15 --retry-all-errors --retry-delay 1 --max-time 5 -o "$RUNNER_TEMP/index.html" -w '%{http_code}' http://localhost:8080/)
           echo "HTTP $code"
           test "$code" = 200
           grep -F '<h1>我們的專題網站</h1>' "$RUNNER_TEMP/index.html"
