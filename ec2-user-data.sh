@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-# Placeholder until Docker Hub image is published
-IMAGE="DOCKERHUB_USERNAME/agent-collab-site:latest"
+# Amazon Linux 2023 EC2 User Data
+IMAGE="zavier0075/agent-collab-site:latest"
 
 dnf install -y docker
 systemctl enable --now docker
