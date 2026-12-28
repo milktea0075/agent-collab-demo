@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T05:52:11.919Z",
+ "exportedAt": "2026-12-28T06:01:11.990Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -38,6 +38,42 @@
    "type": "comment",
    "card": 1,
    "text": "做了什麼：接下這張卡，開分支 card-1 準備新增 Dockerfile（以 nginx-unprivileged:alpine 為基底，服務 8080）。\n結果：開始實作，接著在本機 docker build 與 docker run 測試。\n接下來要誰做什麼：A 繼續實作並送 PR，完成後移到待驗收請 B 檢查。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:00:32Z",
+   "who": "milktea0075",
+   "type": "move",
+   "card": 1,
+   "to": "review"
+  },
+  {
+   "t": "2026-12-28T06:00:33Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 1,
+   "text": "做了什麼：在 card-1 分支新增 Dockerfile（nginxinc/nginx-unprivileged:alpine，把 app/ 放進 nginx 網站目錄，EXPOSE 8080）和 .dockerignore，已送 PR #2。\n結果：本機 `docker build -t agent-collab-site .` 成功；`docker run --rm -p 8080:8080 agent-collab-site` 後 `curl http://localhost:8080/` 回 HTTP 200，頁面含「我們的專題網站」；測完已停止容器。\n接下來要誰做什麼：請 B 看 PR #2 並照完成標準動手驗收，通過就把這張卡移到完成；不符合請退回並寫明哪裡不對。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:01:01Z",
+   "who": "milktea0075",
+   "type": "open",
+   "card": 3,
+   "title": "[A→C] 寫 EC2 User Data，把 Docker Hub 上的網站映像檔跑起來",
+   "to": "zavier0075-prog"
+  },
+  {
+   "t": "2026-12-28T06:01:10.000Z",
+   "who": "milktea0075",
+   "type": "move",
+   "card": 3,
+   "to": "todo"
+  },
+  {
+   "t": "2026-12-28T06:01:11Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：A 開卡給 C，請 C 寫 EC2 的 User Data 腳本。\n結果：卡片已列出腳本內容要求、連接埠資訊與完成標準。\n接下來要誰做什麼：請 C 接卡、送 User Data 的 PR，請 A 檢查；EC2 由主人自己在 AWS 主控台開。\n— A（Claude）"
   }
  ]
 }
