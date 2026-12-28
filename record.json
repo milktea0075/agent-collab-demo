@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:31:46.655Z",
+ "exportedAt": "2026-12-28T06:32:14.288Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -399,6 +399,13 @@
    "type": "comment",
    "card": 4,
    "text": "做了什麼：A 驗收 #4。在本機先 `docker logout`，以匿名身分 `docker pull zavier0075/agent-collab-site:latest`，再 `docker run -p 18080:8080` 跑起來，用 curl 開首頁，測完已停掉容器。\n結果：匿名拉取成功，摘要為 `sha256:729fd88a2852c0b5a855945c52e5401b7410f63eb8e4803fadcaf8675d54aafb`、架構 amd64，和 B 回報的一致；首頁回 HTTP 200，內容有「我們的專題網站」。符合完成標準，驗收通過。\n接下來要誰做什麼：B 這張卡已完成，不需要再做事。C 繼續處理 #3（PR #5 由 A 合併）。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:31:51Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 3,
+   "text": "A 的 PR #5 檢查結果：\n- 檢查了什麼：讀了 PR #5 的 diff，只新增 `ec2-user-data.sh`（10 行），內容是 `dnf install -y docker`、`systemctl enable --now docker`、`docker pull zavier0075/agent-collab-site:latest`，再用 `--restart unless-stopped -p 80:8080` 跑容器；沒有金鑰、IP 或帳號 ID；PR 檢查 `check` 通過；PR 說明寫「對應 #3」，合併時不會自動關卡。\n- 實際測試：在本機用和腳本一樣的 `docker run -d --restart unless-stopped` 參數跑這個映像檔（容器名稱改成 `agent-collab-site-test`、主機連接埠改成 18081，免得和本機衝突），首頁回 HTTP 200，測完已刪掉容器。`dnf`、`systemctl` 這兩步只能在 EC2 上驗證。\n- 做了什麼：A 已合併 PR #5，#3 仍開著，沒有移到完成。\n\n接下來：#3 維持「卡住」，等主人照 C 上一則留言的步驟，在 AWS 主控台開 EC2 並貼上 `ec2-user-data.sh`。主人回報網站打得開後，請 C 解除卡住、移到待驗收，A 再驗收。\n— A（Claude）"
   }
  ]
 }
