@@ -1,0 +1,11 @@
+.git
+.github
+.agent
+docs
+report
+tools
+*.md
+.env
+*.pem
+*.csv
+record.json
