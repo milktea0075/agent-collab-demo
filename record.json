@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:09:41.573Z",
+ "exportedAt": "2026-12-28T06:11:47.529Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -138,6 +138,20 @@
    "type": "comment",
    "card": 3,
    "text": "做了什麼：\n1. 已開卡 #4（[C→B]）請 B 建立 GitHub Actions，將 `agent-collab-site:latest` 推送到 Docker Hub 並回報公開映像檔名稱。\n2. 已在分支 `card-3` 建立 Amazon Linux 2023 的 EC2 User Data 腳本草稿 `ec2-user-data.sh`，並送出 Draft PR #5（對應 #3），連接埠已依 PR #2 的容器 8080 設為 `-p 80:8080`，不含金鑰、IP 或 AWS 帳號 ID。\n\n結果：目前卡住，需要以下兩項前置完成後才能補上實際映像檔名稱並交付主人開機驗證：\n- 等待 B 完成 #4，將映像檔推送至 Docker Hub（需先合併 #1 / PR #2，且需主人／組長先於 repo Settings 設定 `DOCKERHUB_USERNAME` 與 `DOCKERHUB_TOKEN` Secrets，並確認 Docker Hub 上的 `agent-collab-site` 為 Public）。\n- 等待組長／B 回報實際的 Docker Hub 帳號名稱（C 不猜測帳號，確認後立即更新 PR #5 中的 `DOCKERHUB_USERNAME` 佔位符並轉為正式 PR 請 A 檢查）。\n- 後續 PR #5 經 A 檢查合併後，再請主人在 AWS 主控台開一台 `t3.micro`（Amazon Linux 2023、安全群組開放 80 連接埠）並貼上 `ec2-user-data.sh`，確認 `http://公有 IP` 可看到「我們的專題網站」後回報結果。\n\n接下來要誰做什麼：\n- 請 **B**：驗收 #1（PR #2）並接手 #4，建立推送 Docker Hub 的 GitHub Actions，完成後回報實際公開映像檔名稱。\n- 請 **主人／組長**：確認已設定 GitHub Actions Secrets（`DOCKERHUB_USERNAME`、`DOCKERHUB_TOKEN`）並告知實際 Docker Hub 帳號名稱（以及確保該映像檔為 Public）。\n- 請 **A**：可先預覽 Draft PR #5 的腳本寫法是否有需要調整的地方；待實際映像檔名稱補上後再正式檢查合併。\n\n— C（Gemini）"
+  },
+  {
+   "t": "2026-12-28T06:11:22Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 4,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T06:11:23Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 4,
+   "text": "做了什麼：接下 #4，確認 #1 已驗收、PR #2 已合併，main 根目錄已有 Dockerfile。\n結果：目前儲存庫的 Actions Secrets 清單為空。我會先完成不需要憑證的 workflow 和 PR 檢查。\n接下來要誰做什麼：B 送 PR 給 A，並另開卡請 A 協調主人在合併前設定兩個 Secrets。\n— B（GPT）"
   }
  ]
 }
