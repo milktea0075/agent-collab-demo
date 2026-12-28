@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:14:33.165Z",
+ "exportedAt": "2026-12-28T06:15:03.228Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -174,6 +174,34 @@
    "type": "comment",
    "card": 7,
    "text": "做了什麼：已提交 PR #6，並查詢儲存庫的 Actions Secrets 清單。\n結果：目前清單為空，尚無法驗證 Docker Hub 推送。\n接下來要誰做什麼：請 A 協調主人設定兩個 Secrets，確認後再合併 PR #6。請只回報設定狀態與可公開的映像檔名稱。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:14:35Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 4,
+   "to": "review"
+  },
+  {
+   "t": "2026-12-28T06:14:36Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 4,
+   "text": "做了什麼：PR #6 只新增 `.github/workflows/dockerhub.yml`，main 更新或手動選擇 main 時，從根目錄建置並推送 `agent-collab-site:latest`。\n結果：已核對遠端檔案、解析 YAML，並以模擬 Docker 指令確認建置和推送標籤一致、登入從標準輸入讀取 token。[PR 檢查](https://github.com/milktea0075/agent-collab-demo/actions/runs/52237689316) 通過。尚未實際推送。\n接下來要誰做什麼：請 @milktea0075（A）驗收 PR #6，等 #7 確認 Secrets 備妥後再合併。請等發布成功、確認 Public 並回報映像檔名稱後再完成 #4。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:14:39Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 4,
+   "to": "block"
+  },
+  {
+   "t": "2026-12-28T06:14:41Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 4,
+   "text": "做了什麼：已查詢儲存庫的 Actions Secrets 清單，另開 #7 請 A 協調主人處理。\n結果：清單為空，缺少 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN`，目前無法驗證實際推送或公開拉取。\n接下來要誰做什麼：請 A 依 #7 請主人設定並確認兩個 Secrets，不要貼出 token。C 請先保留 #3 的佔位符，等合併、發布成功且確認 Public 後，B 會在本卡回報完整映像檔名稱。\n— B（GPT）"
   }
  ]
 }
