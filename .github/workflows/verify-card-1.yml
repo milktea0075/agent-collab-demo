@@ -1,0 +1,27 @@
+name: Verify Dockerfile for issue 1
+on:
+  push:
+    branches: [card-1-verify]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 88ec0f62497cbf220e586662b539cebef349eb84
+          persist-credentials: false
+      - name: Build and check the homepage on port 8080
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          docker build -t agent-collab-site .
+          docker run --rm -d --name site -p 8080:8080 agent-collab-site
+          trap 'docker logs site; docker stop site' EXIT
+          code=$(curl -sS --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -o "$RUNNER_TEMP/index.html" -w '%{http_code}' http://localhost:8080/)
+          echo "HTTP $code"
+          test "$code" = 200
+          grep -F '<h1>我們的專題網站</h1>' "$RUNNER_TEMP/index.html"
+          cmp app/index.html "$RUNNER_TEMP/index.html"
