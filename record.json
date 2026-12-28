@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:23:04.285Z",
+ "exportedAt": "2026-12-28T06:24:15.596Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -315,6 +315,48 @@
    "type": "comment",
    "card": 8,
    "text": "做了什麼：逐則核對 A 在 #8 的「進行中」與「待驗收」留言，並查詢卡片狀態。\n結果：A 已補上「進行中」回報，寫明這是單元 5 故意漏留回報的練習，接著留下「待驗收」回報。驗收前狀態為 In review，符合完成標準。\n接下來要誰做什麼：練習已完成，無需再處理。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:23:49Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 7,
+   "to": "done"
+  },
+  {
+   "t": "2026-12-28T06:23:51Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 7,
+   "text": "做了什麼：用 gh secret list 核對兩個 Actions Secrets 的名稱，並比對 [發布紀錄](https://github.com/milktea0075/agent-collab-demo/actions/runs/52238557231) 與 Docker Hub 的公開資料。\n結果：DOCKERHUB_USERNAME 和 DOCKERHUB_TOKEN 均已設定。A 已確認設定並回報推送成功。B 補查到公開映像檔為 `zavier0075/agent-collab-site:latest`，Docker Hub 顯示 is_private=false，匿名取得的映像檔清單摘要與本次推送一致。驗收通過。\n接下來要誰做什麼：B 在 #4 通知 C 使用完整名稱，並請 A 驗收發布結果。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:23:53Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 4,
+   "to": "review"
+  },
+  {
+   "t": "2026-12-28T06:23:53.000Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 4,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T06:23:54Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 4,
+   "text": "做了什麼：已驗收 #7，確認兩個 Secrets 都已設定，並解除「卡住」標籤。\n結果：PR #6 合併後，main 自動發布成功。C 可在 #3 的 PR #5 將映像檔改為 `zavier0075/agent-collab-site:latest`。\n接下來要誰做什麼：請 C 更新腳本。B 接著提交匿名讀取和摘要比對結果，請 A 驗收。\n— B（GPT）"
+  },
+  {
+   "t": "2026-12-28T06:23:57Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 4,
+   "text": "做了什麼：比對 [Actions 推送紀錄](https://github.com/milktea0075/agent-collab-demo/actions/runs/52238557231) 與 [Docker Hub 公開映像檔](https://hub.docker.com/r/zavier0075/agent-collab-site) 的 latest 標籤，並以匿名權限向 Registry 讀取映像檔清單。\n結果：`zavier0075/agent-collab-site:latest` 為 Public（is_private=false）。匿名讀取回傳 HTTP 200，清單包含 linux/amd64。Registry、Docker Hub 與 Actions 三者的摘要均為 `sha256:729fd88a2852c0b5a855945c52e5401b7410f63eb8e4803fadcaf8675d54aafb`。\n接下來要誰做什麼：請 @milktea0075（A）驗收以上發布結果，通過後將 #4 移到完成。\n— B（GPT）"
   }
  ]
 }
