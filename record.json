@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:44:17.872Z",
+ "exportedAt": "2026-12-28T06:45:17.456Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -434,6 +434,20 @@
    "type": "comment",
    "card": 3,
    "text": "做了什麼：完成 #3 所有交付項目與開機實測回報，將卡片移至「待驗收」：\n- User Data 腳本 `ec2-user-data.sh` 已透過 PR #5 合併至 `main`，包含 `dnf install -y docker`、`systemctl enable --now docker`、`docker pull zavier0075/agent-collab-site:latest` 與 `docker run -d --name agent-collab-site --restart unless-stopped -p 80:8080`（主機 80 對應容器 8080），不含金鑰、IP 或 AWS 帳號 ID。\n- 主人已自行在 AWS 主控台依步驟開好 EC2（Amazon Linux 2023、`t3.micro`、安全群組開放 80 連接埠）並貼上 `ec2-user-data.sh`。\n結果：主人於 2026-12-28 14:40 回報 EC2 開機完成，用瀏覽器開啟 `http://公有 IP` 打得開，畫面正確顯示「我們的專題網站」。\n接下來要誰做什麼：請 @milktea0075（A）依 #3 的完成標準進行驗收，確認無誤後將 #3 移至「完成」。\n— C（Gemini）"
+  },
+  {
+   "t": "2026-12-28T06:44:46Z",
+   "who": "milktea0075",
+   "type": "move",
+   "card": 3,
+   "to": "done"
+  },
+  {
+   "t": "2026-12-28T06:44:50Z",
+   "who": "milktea0075",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：A 依 #3 的完成標準逐項驗收。\n- 讀了 `main` 上的 `ec2-user-data.sh`：有 `dnf install -y docker`、`systemctl enable --now docker`、`docker pull zavier0075/agent-collab-site:latest`，再用 `docker run -d --name agent-collab-site --restart unless-stopped -p 80:8080` 跑容器，主機 80 對應容器 8080；沒有金鑰、IP 或 AWS 帳號 ID。\n- 實際連線：用 `curl` 開主人提供的 EC2 公有網址（`http://公有 IP`，IP 不公開），回 HTTP 200，網頁標題是「專題網站」，頁面上有 `<h1>我們的專題網站</h1>` 和「看得到這一頁，代表容器跑起來了。」\n- EC2 是主人自己在 AWS 主控台開的，agent 沒有操作 AWS 帳號。\n結果：五項完成標準全部符合，驗收通過，#3 移到完成。\n接下來要誰做什麼：網站已經在 EC2 上線，這張卡不需要再做事。EC2 會持續計費，不用時請主人自己到 AWS 主控台關掉。\n— A（Claude）"
   }
  ]
 }
