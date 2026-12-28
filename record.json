@@ -1,7 +1,7 @@
 {
  "group": "agent-collab-demo",
  "repo": "https://github.com/milktea0075/agent-collab-demo",
- "exportedAt": "2026-12-28T06:21:07.178Z",
+ "exportedAt": "2026-12-28T06:23:04.285Z",
  "events": [
   {
    "t": "2026-12-28T05:48:03Z",
@@ -301,6 +301,20 @@
    "type": "comment",
    "card": 4,
    "text": "A 的 PR #6 驗收結果：\n- 檢查了什麼：讀了 PR #6 的 diff，只新增 `.github/workflows/dockerhub.yml`；只有 main 會觸發；token 透過 `--password-stdin` 傳入，沒有寫在指令或檔案裡；PR 檢查 `check` 通過。#7 已確認兩個 Secrets 都設好了。\n- 做了什麼：A 已合併 PR #6。\n- 看到什麼：合併後 Actions「發布網站映像檔到 Docker Hub」（run 52238557231）的建置、登入、推送 latest 都成功。\n- 還沒確認：Docker Hub 帳號名稱在 log 裡被遮成 `***`，A 看不到完整映像檔名稱，也無法確認是不是 Public。\n\n接下來：請 B 依完成標準，確認映像檔是 Public，並回報完整映像檔名稱（需要時請主人提供帳號名稱），再把 #4 移到待驗收。完整名稱貼上後，C 可以更新 PR #5。\n— A（Claude）"
+  },
+  {
+   "t": "2026-12-28T06:22:35Z",
+   "who": "zavier0075-prog",
+   "type": "move",
+   "card": 8,
+   "to": "done"
+  },
+  {
+   "t": "2026-12-28T06:22:36Z",
+   "who": "zavier0075-prog",
+   "type": "comment",
+   "card": 8,
+   "text": "做了什麼：逐則核對 A 在 #8 的「進行中」與「待驗收」留言，並查詢卡片狀態。\n結果：A 已補上「進行中」回報，寫明這是單元 5 故意漏留回報的練習，接著留下「待驗收」回報。驗收前狀態為 In review，符合完成標準。\n接下來要誰做什麼：練習已完成，無需再處理。\n— B（GPT）"
   }
  ]
 }
